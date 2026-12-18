@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "tw-animate-css";
+
+:root {
+  color-scheme: light;
+
+  --theme-primary: #d97757;
+  --theme-primary-active: #c16041;
+  --theme-primary-disabled: #e6dfd8;
+
+  --theme-ink: #141413;
+  --theme-body-strong: #252523;
+  --theme-body: #3d3d3a;
+  --theme-muted: #6c6a64;
+  --theme-muted-soft: #8e8b82;
+
+  --theme-hairline: #e6dfd8;
+  --theme-hairline-soft: #ebe6df;
+
+  --theme-canvas: #faf9f5;
+  --theme-surface-soft: #f5f0e8;
+  --theme-surface-card: #efe9de;
+  --theme-surface-cream-strong: #e8e0d2;
+
+  --theme-surface-dark: #181715;
+  --theme-surface-dark-elevated: #252320;
+  --theme-surface-dark-soft: #1f1e1b;
+
+  --theme-on-primary: #ffffff;
+  --theme-on-dark: #faf9f5;
+  --theme-on-dark-soft: #a09d96;
+
+  --theme-accent-teal: #5db8a6;
+  --theme-accent-amber: #e8a55a;
+  --theme-success: #5db872;
+  --theme-warning: #d4a017;
+  --theme-error: #c64545;
+
+  --theme-success-text: #235c36;
+  --theme-success-icon: #2e7d47;
+  --theme-success-bg: #eef8f0;
+  --theme-success-border: #c2e4ca;
+
+  --theme-error-text: #9b2c2c;
+  --theme-error-bg: #fdf2f2;
+  --theme-error-bg-hover: #fae5e5;
+  --theme-error-border: #f0c8c8;
+
+  --theme-warning-text: #9a6700;
+  --theme-warning-bg: #fcf6e8;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --theme-primary: #d97757;
+  --theme-primary-active: #c16041;
+  --theme-primary-disabled: #33302b;
+
+  --theme-ink: #f5f2eb;
+  --theme-body-strong: #e2ded5;
+  --theme-body: #c8c4ba;
+  --theme-muted: #9c988e;
+  --theme-muted-soft: #7b776e;
+
+  --theme-hairline: #34312c;
+  --theme-hairline-soft: #2a2824;
+
+  --theme-canvas: #191816;
+  --theme-surface-soft: #21201d;
+  --theme-surface-card: #2a2824;
+  --theme-surface-cream-strong: #33302b;
+
+  --theme-surface-dark: #121110;
+  --theme-surface-dark-elevated: #252320;
+  --theme-surface-dark-soft: #1a1917;
+
+  --theme-on-primary: #ffffff;
+  --theme-on-dark: #f5f2eb;
+  --theme-on-dark-soft: #a09d96;
+
+  --theme-accent-teal: #5db8a6;
+  --theme-accent-amber: #e8a55a;
+  --theme-success: #5db872;
+  --theme-warning: #e8b85a;
+  --theme-error: #e06c6c;
+
+  --theme-success-text: #74cf8a;
+  --theme-success-icon: #5db872;
+  --theme-success-bg: #1b2b20;
+  --theme-success-border: #2d4a36;
+
+  --theme-error-text: #f29191;
+  --theme-error-bg: #2e1c1c;
+  --theme-error-bg-hover: #3b2424;
+  --theme-error-border: #573030;
+
+  --theme-warning-text: #ebb56a;
+  --theme-warning-bg: #2c2418;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-display), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Claude Design System Adaptive Tokens */
+  --color-primary: var(--theme-primary);
+  --color-primary-active: var(--theme-primary-active);
+  --color-primary-disabled: var(--theme-primary-disabled);
+
+  --color-ink: var(--theme-ink);
+  --color-body-strong: var(--theme-body-strong);
+  --color-body: var(--theme-body);
+  --color-muted: var(--theme-muted);
+  --color-muted-soft: var(--theme-muted-soft);
+
+  --color-hairline: var(--theme-hairline);
+  --color-hairline-soft: var(--theme-hairline-soft);
+
+  --color-canvas: var(--theme-canvas);
+  --color-surface-soft: var(--theme-surface-soft);
+  --color-surface-card: var(--theme-surface-card);
+  --color-surface-cream-strong: var(--theme-surface-cream-strong);
+
+  --color-surface-dark: var(--theme-surface-dark);
+  --color-surface-dark-elevated: var(--theme-surface-dark-elevated);
+  --color-surface-dark-soft: var(--theme-surface-dark-soft);
+
+  --color-on-primary: var(--theme-on-primary);
+  --color-on-dark: var(--theme-on-dark);
+  --color-on-dark-soft: var(--theme-on-dark-soft);
+
+  --color-accent-teal: var(--theme-accent-teal);
+  --color-accent-amber: var(--theme-accent-amber);
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-error: var(--theme-error);
+
+  --color-success-text: var(--theme-success-text);
+  --color-success-icon: var(--theme-success-icon);
+  --color-success-bg: var(--theme-success-bg);
+  --color-success-border: var(--theme-success-border);
+
+  --color-error-text: var(--theme-error-text);
+  --color-error-bg: var(--theme-error-bg);
+  --color-error-bg-hover: var(--theme-error-bg-hover);
+  --color-error-border: var(--theme-error-border);
+
+  --color-warning-text: var(--theme-warning-text);
+  --color-warning-bg: var(--theme-warning-bg);
+}

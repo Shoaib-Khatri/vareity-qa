@@ -1,0 +1,6 @@
+{
+  "name": "Verity QA",
+  "description": "AI-powered QA testing agent that analyzes GitHub repositories, generates editable Playwright test suites, and executes them in real Browserbase cloud browsers with live logs and visual recordings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
