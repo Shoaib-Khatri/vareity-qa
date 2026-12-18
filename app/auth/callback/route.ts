@@ -5,6 +5,7 @@ import {
   OAUTH_STATE_COOKIE_NAME,
   consumeOAuthState,
   getGitHubRedirectUri,
+  isHttpsApp,
   renderOAuthCallbackHtml,
 } from '@/lib/oauth';
 
@@ -16,11 +17,12 @@ export async function GET(request: NextRequest) {
   const error = request.nextUrl.searchParams.get('error') ?? undefined;
   const stateNonce = request.cookies.get(OAUTH_STATE_COOKIE_NAME)?.value;
 
+  const secure = isHttpsApp();
   const clearStateCookie = (resp: NextResponse) => {
     resp.cookies.set(OAUTH_STATE_COOKIE_NAME, '', {
       httpOnly: true,
-      secure: true,
-      sameSite: 'none',
+      secure,
+      sameSite: secure ? 'none' : 'lax',
       path: '/auth/callback',
       maxAge: 0,
     });

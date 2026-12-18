@@ -4,6 +4,7 @@ import {
   OAUTH_STATE_COOKIE_NAME,
   createOAuthState,
   getGitHubRedirectUri,
+  isHttpsApp,
 } from '@/lib/oauth';
 
 const GITHUB_AUTHORIZE_URL = 'https://github.com/login/oauth/authorize';
@@ -39,10 +40,11 @@ export async function GET(req: NextRequest) {
     url: `${GITHUB_AUTHORIZE_URL}?${params.toString()}`,
   });
 
+  const secure = isHttpsApp();
   response.cookies.set(OAUTH_STATE_COOKIE_NAME, nonce, {
     httpOnly: true,
-    secure: true,
-    sameSite: 'none',
+    secure,
+    sameSite: secure ? 'none' : 'lax',
     path: '/auth/callback',
     maxAge: 600,
   });

@@ -23,6 +23,10 @@ export function getAppUrl(): string {
   return raw.replace(/\/+$/, '');
 }
 
+export function isHttpsApp(): boolean {
+  return getAppUrl().toLowerCase().startsWith('https://');
+}
+
 export function getExpectedOrigin(): string {
   return new URL(getAppUrl()).origin;
 }

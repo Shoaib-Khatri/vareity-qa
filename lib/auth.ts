@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Op } from 'sequelize';
 import { decryptSecret, sha256Hex } from './crypto';
 import { getDbModels, type UserInstance } from './models';
-import { isAllowedRequestOrigin } from './oauth';
+import { isAllowedRequestOrigin, isHttpsApp } from './oauth';
 import type { AuthUser } from './types';
 
 export const SESSION_COOKIE_NAME = 'verity_session';
@@ -50,20 +50,22 @@ export async function createUserSession(userId: string): Promise<string> {
 }
 
 export function attachSessionCookie(response: NextResponse, rawToken: string): void {
+  const secure = isHttpsApp();
   response.cookies.set(SESSION_COOKIE_NAME, rawToken, {
     httpOnly: true,
-    secure: true,
-    sameSite: 'none',
+    secure,
+    sameSite: secure ? 'none' : 'lax',
     path: '/',
     maxAge: Math.floor(SESSION_TTL_MS / 1000),
   });
 }
 
 export function clearSessionCookie(response: NextResponse): void {
+  const secure = isHttpsApp();
   response.cookies.set(SESSION_COOKIE_NAME, '', {
     httpOnly: true,
-    secure: true,
-    sameSite: 'none',
+    secure,
+    sameSite: secure ? 'none' : 'lax',
     path: '/',
     maxAge: 0,
   });

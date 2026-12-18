@@ -1,0 +1,6 @@
+{$CADDY_DOMAIN::80} {
+    reverse_proxy app:3000 {
+        # Disable buffering so SSE test execution logs stream in real time
+        flush_interval -1
+    }
+}
