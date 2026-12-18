@@ -21,6 +21,7 @@ import ExecutionView from './ExecutionView';
 import HistoryView from './HistoryView';
 import SettingsView from './SettingsView';
 import ThemeToggle from './ThemeToggle';
+import BrandLogo from './BrandLogo';
 
 interface ServerStatus {
   geminiConfigured: boolean;
@@ -867,10 +868,11 @@ export default function QAAgentWorkspace() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-canvas flex items-center justify-center">
-        <div className="flex items-center gap-2.5 text-sm text-muted">
-          <Loader2 className="w-4 h-4 animate-spin text-primary" />
-          <span>Loading Verity QA workspace...</span>
+      <div className="min-h-screen bg-canvas flex flex-col items-center justify-center gap-4">
+        <BrandLogo size="lg" />
+        <div className="flex items-center gap-2 text-xs text-muted">
+          <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
+          <span>Loading workspace...</span>
         </div>
       </div>
     );

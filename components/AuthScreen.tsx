@@ -11,7 +11,6 @@ import {
   MonitorPlay,
   Database,
   RefreshCw,
-  Asterisk,
   ArrowLeft,
   CheckCircle2,
   Mail,
@@ -19,6 +18,7 @@ import {
   KeyRound,
 } from 'lucide-react';
 import type { AuthUser } from '@/lib/types';
+import BrandLogo from './BrandLogo';
 import ThemeToggle from './ThemeToggle';
 
 interface AuthScreenProps {
@@ -299,12 +299,7 @@ export default function AuthScreen({
         {/* Left column: Editorial overview */}
         <div className="lg:col-span-6 space-y-8">
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 text-ink">
-              <Asterisk className="w-5 h-5 text-primary stroke-[2.25]" />
-              <span className="font-display text-xl font-medium tracking-[-0.02em]">
-                Verity QA
-              </span>
-            </div>
+            <BrandLogo size="md" />
             <h1 className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.025em] text-ink text-balance leading-[1.08]">
               Automated Playwright QA in real cloud browsers
             </h1>

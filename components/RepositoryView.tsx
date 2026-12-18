@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import {
-  GitBranch,
   Globe,
   Loader2,
   FolderTree,
@@ -14,7 +13,6 @@ import {
   RefreshCw,
   Search,
   Lock,
-  Unplug,
   Clock,
 } from 'lucide-react';
 import type {
@@ -24,6 +22,7 @@ import type {
   SavedProjectSummary,
 } from '@/lib/types';
 import ConnectGitHubButton from './ConnectGitHubButton';
+import GitHubIcon from './GitHubIcon';
 
 interface RepositoryViewProps {
   user: AuthUser;
@@ -169,7 +168,7 @@ export default function RepositoryView({
                   onClick={() => void onDisconnectGitHub()}
                   className="inline-flex items-center gap-1.5 px-3.5 h-9 text-xs font-medium text-muted bg-canvas border border-hairline rounded-lg hover:text-error-text hover:border-error-border hover:bg-error-bg transition-colors whitespace-nowrap"
                 >
-                  <Unplug className="w-3.5 h-3.5" />
+                  <GitHubIcon className="w-3.5 h-3.5 shrink-0" />
                   <span>Disconnect</span>
                 </button>
               </>
@@ -279,6 +278,7 @@ export default function RepositoryView({
                     >
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex items-center gap-2">
+                          <GitHubIcon className="w-4 h-4 text-ink/80 shrink-0" />
                           <span className="text-sm font-medium text-ink font-mono truncate">
                             {repo.fullName}
                           </span>
@@ -343,9 +343,10 @@ export default function RepositoryView({
                   key={proj.id}
                   type="button"
                   onClick={() => void onLoadSavedProject(proj.id)}
-                  className="font-mono text-primary hover:text-primary-active underline decoration-primary/40 underline-offset-2"
+                  className="inline-flex items-center gap-1 font-mono text-primary hover:text-primary-active underline decoration-primary/40 underline-offset-2"
                 >
-                  {proj.fullName}
+                  <GitHubIcon className="w-3 h-3 shrink-0" />
+                  <span>{proj.fullName}</span>
                 </button>
               ))}
             </div>
@@ -362,7 +363,7 @@ export default function RepositoryView({
                 GitHub Repository URL
               </label>
               <div className="relative">
-                <GitBranch className="w-4 h-4 text-muted-soft absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <GitHubIcon className="w-4 h-4 text-muted-soft absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="github-repo-url"
                   type="text"
@@ -483,8 +484,9 @@ export default function RepositoryView({
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   <span>Codebase indexed and saved to PostgreSQL</span>
                 </div>
-                <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-ink truncate">
-                  {analysis.fullName}
+                <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-ink flex items-center gap-2 min-w-0">
+                  <GitHubIcon className="w-5 h-5 text-ink/85 shrink-0" />
+                  <span className="truncate">{analysis.fullName}</span>
                 </h2>
                 <p className="text-sm text-body">{analysis.description}</p>
               </div>

@@ -15,6 +15,7 @@ import { downloadTextFile, generateHistoryCsv } from '@/lib/report-export';
 import { isTrustedBrowserbaseUrl } from '@/lib/security';
 import type { ExecutionRun } from '@/lib/types';
 import ReportPreviewModal from './ReportPreviewModal';
+import GitHubIcon from './GitHubIcon';
 
 interface HistoryViewProps {
   runs: ExecutionRun[];
@@ -129,8 +130,11 @@ export default function HistoryView({
                       )}
                     </td>
                     <td className="py-3.5 px-4 max-w-xs">
-                      <p className="font-medium text-ink truncate">
-                        {run.repoFullName || 'Custom Suite'}
+                      <p className="font-medium text-ink flex items-center gap-1.5 min-w-0">
+                        {run.repoFullName && run.repoFullName !== 'Custom Suite' && (
+                          <GitHubIcon className="w-3.5 h-3.5 text-ink/80 shrink-0" />
+                        )}
+                        <span className="truncate">{run.repoFullName || 'Custom Suite'}</span>
                       </p>
                       <p className="text-xs font-mono text-muted truncate">
                         {run.targetUrl}

@@ -11,10 +11,10 @@ import {
   Cloud,
   Sliders,
   Trash2,
-  Unplug,
 } from 'lucide-react';
 import type { AgentSettings, AuthUser } from '@/lib/types';
 import ConnectGitHubButton from './ConnectGitHubButton';
+import GitHubIcon from './GitHubIcon';
 
 type SettingsSubTab = 'github' | 'browserbase' | 'execution';
 
@@ -237,7 +237,7 @@ export default function SettingsView({
                   onClick={() => void onDisconnectGitHub()}
                   className="inline-flex items-center gap-1.5 px-3.5 h-9 text-xs font-medium text-error-text bg-error-bg border border-error-border rounded-lg hover:bg-error-bg-hover transition-colors whitespace-nowrap"
                 >
-                  <Unplug className="w-3.5 h-3.5" />
+                  <GitHubIcon className="w-3.5 h-3.5 shrink-0" />
                   <span>Disconnect GitHub</span>
                 </button>
               ) : (

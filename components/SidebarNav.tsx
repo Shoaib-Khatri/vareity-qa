@@ -9,9 +9,10 @@ import {
   Settings,
   X,
   LogOut,
-  Asterisk,
 } from 'lucide-react';
 import type { AuthUser, CodebaseAnalysis } from '@/lib/types';
+import BrandLogo from './BrandLogo';
+import GitHubIcon from './GitHubIcon';
 import ThemeToggle from './ThemeToggle';
 
 export type WorkspaceTab = 'repository' | 'suite' | 'execution' | 'history' | 'settings';
@@ -68,10 +69,7 @@ export default function SidebarNav({
           }}
           className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
         >
-          <Asterisk className="w-5 h-5 text-primary stroke-[2.25] shrink-0" />
-          <span className="font-display text-xl font-medium tracking-[-0.02em] text-ink">
-            Verity QA
-          </span>
+          <BrandLogo size="sm" />
         </button>
         <button
           type="button"
@@ -137,8 +135,12 @@ export default function SidebarNav({
       <div className="px-5 py-4 border-t border-hairline space-y-3 shrink-0">
         {analysis ? (
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-ink truncate" title={analysis.fullName}>
-              {analysis.fullName}
+            <p
+              className="flex items-center gap-1.5 text-xs font-medium text-ink min-w-0"
+              title={analysis.fullName}
+            >
+              <GitHubIcon className="w-3.5 h-3.5 text-ink/80 shrink-0" />
+              <span className="truncate">{analysis.fullName}</span>
             </p>
             <p className="text-xs text-muted truncate font-mono tabular-nums">
               {analysis.branch} · {analysis.framework}

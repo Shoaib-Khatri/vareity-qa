@@ -13,7 +13,6 @@ import {
   Search,
   Globe,
   FolderGit2,
-  GitBranch,
   AlertCircle,
   Sparkles,
   Loader2,
@@ -33,6 +32,7 @@ import type {
   TestPriority,
 } from '@/lib/types';
 import TestCaseEditorModal from './TestCaseEditorModal';
+import GitHubIcon from './GitHubIcon';
 
 export const CUSTOM_SUITE_REPO = 'Custom Suite';
 
@@ -444,11 +444,11 @@ export default function TestSuiteView({
                     className="w-full px-6 py-5 text-left hover:bg-surface-soft/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 group focus-visible:outline-none focus-visible:bg-surface-soft"
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-surface-card border border-hairline flex items-center justify-center text-primary shrink-0 mt-0.5">
+                      <div className="w-10 h-10 rounded-xl bg-surface-card border border-hairline flex items-center justify-center text-ink shrink-0 mt-0.5">
                         {isCustom ? (
-                          <FolderGit2 className="w-4 h-4" />
+                          <FolderGit2 className="w-4 h-4 text-primary" />
                         ) : (
-                          <GitBranch className="w-4 h-4" />
+                          <GitHubIcon className="w-5 h-5" />
                         )}
                       </div>
 
@@ -593,6 +593,9 @@ export default function TestSuiteView({
 
           <div className="space-y-1">
             <div className="flex items-center gap-2.5 flex-wrap">
+              {activeGroup.repoFullName !== CUSTOM_SUITE_REPO && (
+                <GitHubIcon className="w-5 h-5 text-ink shrink-0" />
+              )}
               <h1 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink truncate">
                 {activeGroup.repoFullName}
               </h1>

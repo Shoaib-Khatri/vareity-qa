@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { GitBranch, Loader2, AlertCircle } from 'lucide-react';
+import { Loader2, AlertCircle } from 'lucide-react';
+import GitHubIcon from './GitHubIcon';
 
 interface ConnectGitHubButtonProps {
   authToken: string | null;
@@ -131,7 +132,7 @@ export default function ConnectGitHubButton({
         {connecting ? (
           <Loader2 className="w-3.5 h-3.5 animate-spin" />
         ) : (
-          <GitBranch className="w-3.5 h-3.5 text-accent-teal" />
+          <GitHubIcon className="w-4 h-4 shrink-0" />
         )}
         <span>
           {connecting
